@@ -615,7 +615,7 @@ class ScopeExtractionAlgorithms(PolicyPackageAlgorithms):
 
         self.vo = vo
 
-    def extract_scope(self, did: str, scopes: Optional['Sequence[str]'], extract_scope_convention: str) -> 'Sequence[str]':
+    def extract_scope(self, did: str, scopes: 'Sequence[str]', extract_scope_convention: str) -> 'Sequence[str]':
         """
         Calls the correct algorithm for scope extraction
         """
@@ -642,14 +642,14 @@ class ScopeExtractionAlgorithms(PolicyPackageAlgorithms):
         cls.register('dirac', cls.extract_scope_dirac)
 
     @classmethod
-    def get_algorithm(cls: type[ScopeExtractionAlgorithmsT], extract_scope_convention: str) -> 'Callable[[str, Optional[Sequence[str]]], Sequence[str]]':
+    def get_algorithm(cls: type[ScopeExtractionAlgorithmsT], extract_scope_convention: str) -> 'Callable[[str, Sequence[str]], Sequence[str]]':
         """
         Looks up a scope extraction algorithm by name
         """
         return super()._get_one_algorithm(cls._algorithm_type, extract_scope_convention)
 
     @classmethod
-    def register(cls: type[ScopeExtractionAlgorithmsT], name: str, fn_extract_scope: 'Callable[[str, Optional[Sequence[str]]], Sequence[str]]') -> None:
+    def register(cls: type[ScopeExtractionAlgorithmsT], name: str, fn_extract_scope: 'Callable[[str, Sequence[str]], Sequence[str]]') -> None:
         """
         Registers a new scope extraction algorithm
         """
@@ -657,12 +657,12 @@ class ScopeExtractionAlgorithms(PolicyPackageAlgorithms):
         super()._register(cls._algorithm_type, algorithm_dict)
 
     @staticmethod
-    def extract_scope_default(did: str, scopes: Optional['Sequence[str]']) -> 'Sequence[str]':
+    def extract_scope_default(did: str, scopes: 'Sequence[str]') -> 'Sequence[str]':
         """
         Default scope extraction algorithm. Extracts the scope from the DID.
 
         :param did: The DID to extract the scope from.
-        :param scopes: Not used in the default algorithm.
+        :param scopes: A list of scopes known to Rucio. Not used in the default algorithm.
 
         :returns: A tuple containing the extracted scope and the name.
         """
@@ -688,7 +688,7 @@ class ScopeExtractionAlgorithms(PolicyPackageAlgorithms):
         return scope, name
 
     @staticmethod
-    def extract_scope_dirac(did: str, scopes: Optional['Sequence[str]']) -> 'Sequence[str]':
+    def extract_scope_dirac(did: str, scopes: 'Sequence[str]') -> 'Sequence[str]':
         # Default dirac scope extract algorithm. Scope is the second element in the LFN or the first one (VO name)
         # if only one element is the result of a split.
         elem = did.rstrip('/').split('/')
@@ -704,7 +704,7 @@ ScopeExtractionAlgorithms._module_init_()
 
 def extract_scope(
         did: str,
-        scopes: Optional['Sequence[str]'] = None,
+        scopes: 'Sequence[str]',
         default_extract: str = 'def',
         vo: str = DEFAULT_VO
 ) -> 'Sequence[str]':

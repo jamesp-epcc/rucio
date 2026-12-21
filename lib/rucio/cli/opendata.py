@@ -99,7 +99,8 @@ def add_opendata_did(ctx: "Context", did: str) -> None:
     """
 
     client = ctx.obj.client
-    scope, name = extract_scope(did)
+    known_scopes = client.list_scopes()
+    scope, name = extract_scope(did, known_scopes)
     client.add_opendata_did(scope=scope, name=name)
 
 
@@ -112,7 +113,8 @@ def remove_opendata_did(ctx: "Context", did: str) -> None:
     """
 
     client = ctx.obj.client
-    scope, name = extract_scope(did)
+    known_scopes = client.list_scopes()
+    scope, name = extract_scope(did, known_scopes)
     client.remove_opendata_did(scope=scope, name=name)
 
 
@@ -138,7 +140,8 @@ def get_opendata_did(ctx: "Context", did: str, files: bool, meta: bool, public: 
     spinner = ctx.obj.spinner
     console = ctx.obj.console
 
-    scope, name = extract_scope(did)
+    known_scopes = client.list_scopes()
+    scope, name = extract_scope(did, known_scopes)
     info = client.get_opendata_did(scope=scope, name=name, public=public,
                                    include_files=files, include_metadata=meta,
                                    include_doi=True, include_download_urls=download_urls)
@@ -188,7 +191,8 @@ def update_opendata_did(ctx: "Context", did: str, meta: Optional[str],
     spinner = ctx.obj.spinner
     console = ctx.obj.console
 
-    scope, name = extract_scope(did)
+    known_scopes = client.list_scopes()
+    scope, name = extract_scope(did, known_scopes)
     info = client.update_opendata_did(scope=scope, name=name, meta=meta, state=state, doi=doi, record_id=record_id)
 
     if ctx.obj.use_rich:

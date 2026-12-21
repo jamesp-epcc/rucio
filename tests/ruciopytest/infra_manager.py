@@ -860,7 +860,7 @@ class InfraManager:
                 belleii_lpns = ['/belle', '/belle/mc', '/belle/Data', '/belle/user',
                                 '/belle/raw', '/belle/mock']
                 for lpn in belleii_lpns:
-                    scope, name = extract_scope(lpn)
+                    scope, name = extract_scope(lpn, [])
                     try:
                         client.add_did(scope=scope, name=name, did_type='CONTAINER')
                     except Duplicate:
